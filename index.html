@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f3f3;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            background: #3498db;
+            color: white;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #217dbb;
+        }
+
+        #display {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            width: 220px;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #333;
+        }
+
+        .card p {
+            margin: 5px 0;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="getapidata()">GET-DATA</button>
+    <button onclick="postdata()">POST-DATA</button>
+    <button onclick="putdata()">PUT-DATA</button>
+    <button onclick="deletedata()">DEL-DATA</button>
+
+    <div id="display"></div>
+
+    <script>
+        let box = document.getElementById("display");
+
+       
+        async function getapidata() {
+            let data = await fetch("http://localhost:3001/students");
+            let res = await data.json();
+
+            box.innerHTML = ""; 
+
+            res.forEach(item => {
+                let card = document.createElement("div");
+                card.className = "card";
+
+                card.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p><b>ID:</b> ${item.id}</p>
+                    <p><b>City:</b> ${item.city}</p>
+                    <p><b>Course:</b> ${item.course}</p>
+                    <p><b>Marks:</b> ${item.marks}</p>
+                `;
+
+                box.appendChild(card);
+            });
+        }
+
+  
+        async function postdata() {
+            let obj = {
+                name: prompt("Enter name"),
+                city: prompt("Enter city"),
+                course: prompt("Enter course"),
+                marks: Number(prompt("Enter marks"))
+            };
+
+            await fetch("http://localhost:3001/students", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(obj)
+            });
+
+            alert("POST SUCCESS");
+        }
+
+   
+        async function putdata() {
+            let id = prompt("Enter ID to update");
+
+            let obj = {
+                name: prompt("Enter new name"),
+                city: prompt("Enter new city"),
+                course: prompt("Enter new course"),
+                marks: Number(prompt("Enter new marks"))
+            };
+
+            await fetch(`http://localhost:3001/students/${id}`, {
+                method: "PUT",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(obj)
+            });
+
+            alert("UPDATE SUCCESS");
+        }
+
+  
+        async function deletedata() {
+            let id = prompt("Enter ID to delete");
+
+            await fetch(`http://localhost:3001/students/${id}`, {
+                method: "DELETE"
+            });
+
+            alert("DELETE SUCCESS");
+        }
+    </script>
+</body>
+</html>

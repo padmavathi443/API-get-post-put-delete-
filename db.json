@@ -1,0 +1,60 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Sindhu",
+      "city": "Hyderabad",
+      "course": "Full Stack",
+      "marks": 89
+    },
+    {
+      "id": 3,
+      "name": "John",
+      "city": "Chennai",
+      "course": "Python",
+      "marks": 85
+    },
+    {
+      "id": 4,
+      "name": "Keerthi",
+      "city": "Mumbai",
+      "course": "Java",
+      "marks": 91
+    },
+    {
+      "id": 5,
+      "name": "Arun",
+      "city": "Pune",
+      "course": "React",
+      "marks": 76
+    },
+    {
+      "id": 6,
+      "name": "Meena",
+      "city": "Delhi",
+      "course": "Cyber Security",
+      "marks": 88
+    },
+    {
+      "id": 7,
+      "name": "Ravi",
+      "city": "Kolkata",
+      "course": "DevOps",
+      "marks": 82
+    },
+    {
+      "name": "shree",
+      "city": "atp",
+      "course": "cse",
+      "marks": 70,
+      "id": 8
+    },
+    {
+      "name": "keerthi",
+      "city": "dmm",
+      "course": "cse",
+      "marks": 100,
+      "id": 9
+    }
+  ]
+}
